@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5a40">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aves campo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<title>Aves campo</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f7f2;--card:#fff;--ink:#13211a;--mute:#56665c;--line:#d6ded3;--g:#1f5a40;--g2:#2f7d55;--acc:#f2b705;--bad:#b3261e;--soft:#e8f1ea}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1712;--card:#15231c;--ink:#e7efe9;--mute:#9fb2a6;--line:#2a3d32;--g2:#4fae7c;--bad:#ff8a80;--soft:#1b2e24}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--g);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px;justify-content:space-between;position:sticky;top:0;z-index:5}
+header h1{font-size:20px;margin:0;line-height:1.1}
+header small{display:block;color:#cfe3d6;font-size:13px}
+main{max-width:900px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+textarea{min-height:140px;font-size:14px;font-family:ui-monospace,monospace}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{font:600 16px system-ui,sans-serif;min-height:46px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#1b1500}
+.btn.g{background:var(--g2);border-color:var(--g2);color:#fff}
+.btn.w{color:var(--bad);border-color:var(--bad)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.hb{background:transparent;color:#fff;border-color:#6fa88a}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:46px;border:0;background:var(--card);color:var(--ink);font:600 16px system-ui;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--g2);color:#fff}
+.utm{font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.warn{border-color:var(--bad)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}
+.mic{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+#mic{width:120px;height:120px;border-radius:50%;border:0;background:var(--g2);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 0 -2px color-mix(in srgb,var(--g2) 55%,#000),0 14px 24px -10px #0007}
+#mic svg{width:54px;height:54px}
+#mic[data-on="1"]{background:var(--bad);animation:pl 1.3s infinite}
+@keyframes pl{50%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){#mic[data-on="1"]{animation:none}}
+#live{min-height:24px;color:var(--mute);font-style:italic}
+.row{display:flex;gap:8px;width:100%}.row>input{flex:1;width:auto}.row>.btn{flex:none}
+#ti.wait{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.auto{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:14px;cursor:pointer;margin:0}
+.auto input{width:22px;min-height:22px;height:22px;accent-color:var(--g2)}
+.help{font-size:14px;color:var(--mute);margin:6px 0 0}
+.help b{color:var(--ink)}
+.last{border-left:8px solid var(--acc)}
+.last .n{font:800 44px/1 system-ui;color:var(--g2)}
+.last .sp{font:800 24px/1.15 system-ui}
+.last .sc{font-style:italic;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--ink);font-weight:600;margin:2px 4px 2px 0}
+.tag.r{background:var(--bad);color:#fff}
+.sug{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sug .btn{text-align:left;font-weight:500;padding:8px 12px;white-space:normal}
+.sug i{color:var(--mute)}
+.recs{list-style:none;margin:0;padding:0}
+.recs li{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:start}
+.recs .k{color:var(--mute);font-size:13px;text-align:right;padding-top:3px}
+.recs .t{font-weight:700}
+.recs .s{font-style:italic;color:var(--mute);font-size:14px}
+.recs .m{font-size:13px;color:var(--mute)}
+.recs .bad .t{color:var(--bad)}
+.x{border:0;background:none;color:var(--mute);font-size:22px;min-width:44px;min-height:44px;cursor:pointer}
+.empty{color:var(--mute);text-align:center;padding:18px}
+details summary{cursor:pointer;font-weight:700;min-height:30px;list-style-position:inside}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog form{padding:16px}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92vw;z-index:20;text-align:center}
+#toast.on{opacity:1}
+.sum{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.sum b{color:var(--ink);font-size:18px}
+#net{font-size:12px;padding:2px 8px;border-radius:99px;background:#ffffff22}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Aves campo</h1><small id="hdr">Monitoreo biológico</small></div>
+  <div style="display:flex;gap:8px;align-items:center"><span id="net"></span><button class="btn sm hb" id="inst" hidden>Instalar</button></div>
+</header>
+<main>
+
+<details class="card" id="salida" open>
+  <summary>Datos de la salida</summary>
+  <div class="grid" style="margin-top:10px">
+    <div><label for="c-anp">ANP propuesta</label><input id="c-anp" data-c="anp"></div>
+    <div><label for="c-muni">Municipio</label><input id="c-muni" data-c="muni"></div>
+    <div><label for="c-loc">Localidad</label><input id="c-loc" data-c="loc"></div>
+    <div><label for="c-tr">Transecto</label><input id="c-tr" data-c="transecto"></div>
+    <div><label for="c-obs">Observador colector</label><input id="c-obs" data-c="obsr"></div>
+    <div><label>Tipo transecto</label><div class="seg" id="tipoT"><button type="button" data-v="Terrestre">Terrestre</button><button type="button" data-v="Acuático">Acuático</button></div></div>
+  </div>
+</details>
+
+<section class="card">
+  <h2>Punto actual <button class="btn sm" id="nuevoPunto">Nuevo punto</button></h2>
+  <div class="grid">
+    <div><label for="c-x">UTM X</label><input id="c-x" class="utm" data-c="utmx" inputmode="decimal" placeholder="000000"></div>
+    <div><label for="c-y">UTM Y</label><input id="c-y" class="utm" data-c="utmy" inputmode="decimal" placeholder="0000000"></div>
+    <div><label for="c-veg">Vegetación Rzedowski</label><select id="c-veg" data-c="veg"></select></div>
+    <div><label>Tipo registro</label><div class="seg" id="treg"><button type="button" data-v="V">Visual</button><button type="button" data-v="A">Auditivo</button></div></div>
+  </div>
+</section>
+
+<section class="card mic">
+  <button id="mic" aria-label="Dictar" data-on="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></svg></button>
+  <div id="micmsg" class="help"><b>Toca para dictar.</b></div>
+  <div id="live" aria-live="polite"></div>
+  <form class="row" id="tf"><input id="ti" placeholder="Pava Cojolita 2 cantando" autocomplete="off" autocapitalize="off" enterkeyhint="send"><button class="btn p">Agregar</button></form>
+  <label class="auto"><input type="checkbox" id="auto"> Agregar solo al dejar de hablar (3 s)</label>
+  <p class="help">Di <b>especie + número + observaciones</b>. Varias seguidas: separa con <b>“siguiente”</b>. También: <b>“auditivo”</b> o <b>“visual”</b> en la frase · <b>“vegetación bosque mesófilo”</b> · <b>“nota …”</b> · <b>“borrar último”</b>.</p>
+</section>
+
+<section class="card last" id="last"></section>
+
+<section class="card">
+  <h2>Registros <span class="row" style="width:auto"><button class="btn sm" id="undo">Deshacer</button></span></h2>
+  <div class="grid" style="margin-bottom:8px">
+    <div><label for="fDia">Fecha</label><select id="fDia"></select></div>
+    <div><label for="fTr">Transecto</label><select id="fTr"></select></div>
+  </div>
+  <div class="sum" id="sum"></div>
+  <ul class="recs" id="recs"></ul>
+  <div class="row" style="margin-top:12px;flex-wrap:wrap">
+    <button class="btn g" id="xls" style="flex:1">Descargar Excel</button>
+    <button class="btn" id="share" style="flex:1" hidden>Compartir (Drive, WhatsApp…)</button>
+  </div>
+  <p class="help">El Excel sale con las columnas de tu base de llenado y solo con lo que muestran los filtros.</p>
+</section>
+
+<details class="card">
+  <summary>Ajustes y bases</summary>
+  <div style="display:grid;gap:14px;margin-top:10px">
+    <div><b>Base GENERAL:</b> <span id="baseInfo"></span>
+      <div class="row" style="margin-top:6px;flex-wrap:wrap"><label class="btn sm" style="display:inline-flex;align-items:center;margin:0">Cargar otra base GENERAL (.xlsx)<input type="file" id="fBase" accept=".xlsx" hidden></label><button class="btn sm" id="resetBase">Usar la base original</button></div></div>
+    <div><b>Plantilla de llenado:</b> <span id="tplInfo"></span>
+      <div class="row" style="margin-top:6px;flex-wrap:wrap"><label class="btn sm" style="display:inline-flex;align-items:center;margin:0">Cargar otra plantilla (.xlsx)<input type="file" id="fTpl" accept=".xlsx" hidden></label><button class="btn sm" id="resetTpl">Usar la original</button></div></div>
+    <div><label for="alias">Nombres locales (uno por línea: <b>nombre local = Nombre común o científico</b>)</label><textarea id="alias" spellcheck="false" placeholder="pijuy = Garrapatero Pijuy"></textarea></div>
+    <div><label for="vegl">Tipos de vegetación (uno por línea)</label><textarea id="vegl" spellcheck="false"></textarea></div>
+    <div class="row"><button class="btn p" id="saveSet">Guardar ajustes</button></div>
+    <div><button class="btn w" id="wipe">Borrar todos los registros…</button></div>
+    <p class="help" id="iosHelp"></p>
+    <p class="help" id="ver"></p>
+  </div>
+</details>
+</main>
+
+<dialog id="dlg"><form method="dialog"><p id="dlgT" style="margin-top:0"></p><div class="row" style="justify-content:flex-end"><button class="btn" value="no">Cancelar</button><button class="btn w" value="si" id="dlgOk">Sí</button></div></form></dialog>
+<div id="toast"></div>
+<script src="especies.js"></script>
+<script src="xlsx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

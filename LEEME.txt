@@ -1,0 +1,33 @@
+AVES CAMPO – cómo publicarla gratis e instalarla en tu celular
+==============================================================
+
+1. PUBLICARLA (una sola vez, desde la computadora)
+   a) Crea una cuenta gratuita en https://github.com
+   b) Botón "New repository". Nombre: aves-campo. Márcalo "Public". Crear.
+   c) En el repositorio: "Add file" > "Upload files". Arrastra TODOS los archivos
+      de esta carpeta (index.html, app.js, xlsx.js, especies.js, sw.js,
+      manifest.webmanifest y los tres icono-*.png). "Commit changes".
+   d) Settings > Pages > Source: "Deploy from a branch" > Branch: main / (root) > Save.
+   e) En 1-2 minutos tu app queda en:  https://TU-USUARIO.github.io/aves-campo/
+
+2. INSTALARLA EN EL CELULAR (con señal, la primera vez)
+   Android: abre esa dirección en Chrome > aparece "Instalar" (o menú ⋮ > "Instalar app").
+   iPhone:  ábrela en Safari > Compartir > "Agregar a inicio".
+   Ábrela una vez con internet; desde ahí funciona sin señal.
+
+3. ANTES DE CADA SALIDA
+   - Activa en Gboard: Dictado por voz > Reconocimiento sin conexión > Español (México).
+   - Llena "Datos de la salida". En cada punto escribe UTM X y UTM Y.
+
+4. AL REGRESAR
+   "Descargar Excel" o "Compartir" (Drive, WhatsApp, correo). Los registros viven
+   solo en el teléfono: respalda el Excel después de cada salida.
+   Si borras los datos del navegador o desinstalas la app, se pierden los registros.
+
+5. ACTUALIZAR LA APP
+   Sube los archivos nuevos al mismo repositorio. En sw.js cambia el número de
+   CACHE (ej. avescampo-1.0.1) para que el celular baje la versión nueva.
+   Tus registros no se borran al actualizar.
+
+Base de especies: Base_GENERAL.xlsx (672 especies). Puedes cargar otra base o
+plantilla desde "Ajustes y bases" sin tocar el código.
