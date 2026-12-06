@@ -37,6 +37,9 @@ textarea{min-height:140px;font-size:14px;font-family:ui-monospace,monospace}
 .seg button{flex:1;min-height:46px;border:0;background:var(--card);color:var(--ink);font:600 16px system-ui;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--g2);color:#fff}
 .utm{font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.fecha select{flex:1;padding:10px 6px}.fecha #c-mm{flex:1.6}
+.otro select{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.banner{border-color:var(--acc);border-width:2px}
 .warn{border-color:var(--bad)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}
 .mic{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 #mic{width:120px;height:120px;border-radius:50%;border:0;background:var(--g2);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 0 -2px color-mix(in srgb,var(--g2) 55%,#000),0 14px 24px -10px #0007}
@@ -87,13 +90,14 @@ dialog form{padding:16px}
 </header>
 <main>
 
+<section class="card banner" id="banner" hidden></section>
 <details class="card" id="salida" open>
-  <summary>Datos de la salida</summary>
+  <summary>Datos de la salida · <span id="salN"></span></summary>
+  <div class="row" style="margin-top:10px"><button class="btn g" type="button" id="nuevaSal" style="flex:1">Nueva salida</button></div>
   <div class="grid" style="margin-top:10px">
     <div><label for="c-anp">ANP propuesta</label><input id="c-anp" data-c="anp"></div>
     <div><label for="c-muni">Municipio</label><input id="c-muni" data-c="muni"></div>
     <div><label for="c-loc">Localidad</label><input id="c-loc" data-c="loc"></div>
-    <div><label for="c-tr">Transecto</label><input id="c-tr" data-c="transecto"></div>
     <div><label for="c-obs">Observador colector</label><input id="c-obs" data-c="obsr"></div>
     <div><label>Tipo transecto</label><div class="seg" id="tipoT"><button type="button" data-v="Terrestre">Terrestre</button><button type="button" data-v="Acuático">Acuático</button></div></div>
   </div>
@@ -102,10 +106,11 @@ dialog form{padding:16px}
 <section class="card">
   <h2>Punto actual <button class="btn sm" id="nuevoPunto">Nuevo punto</button></h2>
   <div class="grid">
+    <div style="grid-column:1/-1"><label for="c-dd">Fecha: día · mes · año</label><div class="row fecha" id="fechaRow"><select id="c-dd" aria-label="Día"></select><select id="c-mm" aria-label="Mes"></select><select id="c-yy" aria-label="Año"></select><button class="btn sm" type="button" id="hoy">Hoy</button></div></div>
+    <div><label for="c-tr">Transecto</label><input id="c-tr" data-c="transecto" placeholder="T1" autocomplete="off"></div>
     <div><label for="c-x">UTM X</label><input id="c-x" class="utm" data-c="utmx" inputmode="decimal" placeholder="000000"></div>
     <div><label for="c-y">UTM Y</label><input id="c-y" class="utm" data-c="utmy" inputmode="decimal" placeholder="0000000"></div>
     <div><label for="c-veg">Vegetación Rzedowski</label><select id="c-veg" data-c="veg"></select></div>
-    <div><label>Tipo registro</label><div class="seg" id="treg"><button type="button" data-v="V">Visual</button><button type="button" data-v="A">Auditivo</button></div></div>
   </div>
 </section>
 
@@ -115,16 +120,16 @@ dialog form{padding:16px}
   <div id="live" aria-live="polite"></div>
   <form class="row" id="tf"><input id="ti" placeholder="Pava Cojolita 2 cantando" autocomplete="off" autocapitalize="off" enterkeyhint="send"><button class="btn p">Agregar</button></form>
   <label class="auto"><input type="checkbox" id="auto"> Agregar solo al dejar de hablar (3 s)</label>
-  <p class="help">Di <b>especie + número + observaciones</b>. Varias seguidas: separa con <b>“siguiente”</b>. También: <b>“auditivo”</b> o <b>“visual”</b> en la frase · <b>“vegetación bosque mesófilo”</b> · <b>“nota …”</b> · <b>“borrar último”</b>.</p>
+  <p class="help">Di <b>especie + número + observaciones</b> y <b>termina con “visual” o “auditivo”</b>: al oírlo se guarda el registro y queda listo para el siguiente. También: <b>“vegetación bosque mesófilo”</b> · <b>“nota …”</b> · <b>“borrar último”</b>.</p>
 </section>
 
 <section class="card last" id="last"></section>
 
 <section class="card">
   <h2>Registros <span class="row" style="width:auto"><button class="btn sm" id="undo">Deshacer</button></span></h2>
-  <div class="grid" style="margin-bottom:8px">
-    <div><label for="fDia">Fecha</label><select id="fDia"></select></div>
-    <div><label for="fTr">Transecto</label><select id="fTr"></select></div>
+  <div class="grid" style="margin-bottom:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div><label for="fSal">Salida</label><select id="fSal"></select></div>
+    <div><label for="fTr">Transecto</label><div class="row"><input id="fTr" list="trl" placeholder="Todos" autocomplete="off"><button class="btn sm" type="button" id="fTrX">Todos</button></div><datalist id="trl"></datalist></div>
   </div>
   <div class="sum" id="sum"></div>
   <ul class="recs" id="recs"></ul>
